@@ -5,19 +5,8 @@
     android:sharedUserId="${TERMUX_PACKAGE_NAME}"
     android:sharedUserLabel="@string/shared_user_label">
 
-    <!-- Override Shizuku's minSdk=23 requirement — Termux supports minSdk=21.
-         Shizuku functionality only activates on Android 6+ (API 23+) at runtime,
-         so this is safe. Without this, manifest merger fails with:
-         "uses-sdk:minSdkVersion 21 cannot be smaller than version 23 declared
-         in library [dev.rikka.shizuku:provider:13.1.5]" -->
-    <uses-sdk tools:overrideLibrary="rikka.shizuku.provider,rikka.shizuku.api,rikka.shizuku.shared,rikka.shizuku.aidl" />
-
-    <uses-feature
-        android:name="android.hardware.touchscreen"
-        android:required="false" />
-    <uses-feature
-        android:name="android.software.leanback"
-        android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.software.leanback" android:required="false" />
 
     <permission
         android:name="${TERMUX_PACKAGE_NAME}.permission.RUN_COMMAND"
@@ -73,9 +62,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
-            <meta-data
-                android:name="android.app.shortcuts"
-                android:resource="@xml/shortcuts" />
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
         <activity-alias
@@ -110,14 +97,6 @@
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:parentActivityName=".app.TermuxActivity"
             tools:targetApi="n" />
-
-        <provider
-            android:name="rikka.shizuku.ShizukuProvider"
-            android:authorities="${TERMUX_PACKAGE_NAME}.shizuku"
-            android:multiprocess="false"
-            android:enabled="true"
-            android:exported="true"
-            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <activity
             android:name=".app.workspace.WorkspaceEditorActivity"
@@ -196,30 +175,20 @@
             android:authorities="${TERMUX_PACKAGE_NAME}.workspace.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/workspace_file_paths" />
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/workspace_file_paths" />
         </provider>
 
-        <receiver
-            android:name=".app.TermuxOpenReceiver"
-            android:exported="false" />
+        <receiver android:name=".app.TermuxOpenReceiver" android:exported="false" />
 
-        <receiver
-            android:name=".app.event.SystemEventReceiver"
-            android:exported="false">
+        <receiver android:name=".app.event.SystemEventReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
 
-        <receiver
-            android:name=".shared.activities.ReportActivity$ReportActivityBroadcastReceiver"
-            android:exported="false" />
+        <receiver android:name=".shared.activities.ReportActivity$ReportActivityBroadcastReceiver" android:exported="false" />
 
-        <service
-            android:name=".app.TermuxService"
-            android:exported="false" />
+        <service android:name=".app.TermuxService" android:exported="false" />
 
         <service
             android:name=".app.RunCommandService"
@@ -230,21 +199,10 @@
             </intent-filter>
         </service>
 
-        <meta-data
-            android:name="android.max_aspect"
-            android:value="10.0" />
-
-        <meta-data
-            android:name="com.samsung.android.keepalive.density"
-            android:value="true" />
-
-        <meta-data
-            android:name="com.samsung.android.multidisplay.keep_process_alive"
-            android:value="true" />
-
-        <meta-data
-            android:name="com.sec.android.support.multiwindow"
-            android:value="true" />
+        <meta-data android:name="android.max_aspect" android:value="10.0" />
+        <meta-data android:name="com.samsung.android.keepalive.density" android:value="true" />
+        <meta-data android:name="com.samsung.android.multidisplay.keep_process_alive" android:value="true" />
+        <meta-data android:name="com.sec.android.support.multiwindow" android:value="true" />
 
     </application>
 
